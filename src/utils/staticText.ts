@@ -1,0 +1,1 @@
+export const coinsErrTxt = `failed to fetch coins data. please try again later.`

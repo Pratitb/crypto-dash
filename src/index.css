@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- BASE LAYER ---- */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-gray-300;
+  }
+
+  a {
+    @apply text-green-600 transition-colors;
+  }
+}
+
+/* ---- COMPONENTS LAYER ---- */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-semibold transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-blue-700;
+  }
+
+  .card {
+    @apply bg-white shadow-md rounded-2xl p-6 border border-gray-100;
+  }
+
+  .loader {
+    width: 100%;
+    max-width: 30px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    z-index: 2;
+    background:
+      radial-gradient(farthest-side, #ffa516 94%, #0000) top/8px 8px no-repeat,
+      conic-gradient(#0000 30%, #ffa516);
+    -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
+    animation: l13 1s infinite linear;
+  }
+
+  @keyframes l13 {
+    100% {
+      transform: rotate(1turn)
+    }
+  }
+}
+
+/* ---- UTILITIES LAYER ---- */
+@layer utilities {
+  .content-auto {
+    content-visibility: auto;
+  }
+
+  .container {
+    height: 100%;
+    width: 100%;
+    max-width: 1206px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    /* IE & Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  /* Chrome, Edge, Safari */
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #9ca3af;
+    /* gray-400 */
+    border-radius: 9999px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Firefox */
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af transparent;
+  }
+
+  .ellipsis {
+    @apply whitespace-nowrap text-ellipsis overflow-hidden w-40
+  }
+
+  .searchIcon {
+    @apply absolute text-lightGray right-6
+  }
+}
